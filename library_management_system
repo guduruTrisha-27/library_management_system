@@ -1,0 +1,53 @@
+
+class LibraryBook:
+    def __init__(self, book_id, book_name, author, available_copies):
+        self.book_id = book_id
+        self.book_name = book_name
+        self.author = author
+        self.available_copies = available_copies
+    def display_details(self):
+        print("\n--- Book Details ---")
+        print(f"Book ID         : {self.book_id}")
+        print(f"Book Name       : {self.book_name}")
+        print(f"Author          : {self.author}")
+        print(f"Available Copies: {self.available_copies}")
+    def check_availability(self):
+        if self.available_copies > 0:
+            print("Book is available")
+        else:
+            print("Book is currently unavailable")
+    def issue_book(self):
+        if self.available_copies <= 0:
+            print("Book Not Available")
+        else:
+            self.available_copies -= 1
+            print("Book Issued Successfully")
+    def return_book(self):
+        self.available_copies += 1
+        print("Book Returned Successfully")
+book_id = int(input("Enter Book ID: "))
+book_name = input("Enter Book Name: ")
+author = input("Enter Author Name: ")
+available_copies = int(input("Enter Available Copies: "))
+book = LibraryBook(book_id, book_name, author, available_copies)
+while True:
+    print("\n---LIBRARY MANAGEMENT SYSTEM ---")
+    print("1. Display Book Details")
+    print("2. Check Availability")
+    print("3. Issue Book")
+    print("4. Return Book")
+    print("5. Exit")
+    choice = int(input("Enter your choice: "))
+    if choice == 1:
+        book.display_details()
+    elif choice == 2:
+        book.check_availability()
+    elif choice == 3:
+        book.issue_book()
+    elif choice == 4:
+        book.return_book()
+    elif choice == 5:
+        print("Thank you for using the Library Management System.")
+        break
+    else:
+        print("Invalid Choice.Try again.")
